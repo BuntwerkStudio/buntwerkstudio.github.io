@@ -213,6 +213,21 @@ details p { color: var(--leise); margin: .7rem 0 .9rem; }
 .kasten { margin-top: 1.4rem; padding: 1.1rem 1.25rem; border: 1.5px solid var(--linie); border-radius: var(--radius-gross); background: var(--flaeche); }
 .kasten p:first-child { margin-top: 0; }
 
+/* Download-Kasten (Gratis-Rätselprobe, seit 01.12.2026) */
+.download {
+  display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: clamp(1.2rem, 3vw, 2.2rem); align-items: center;
+  padding: clamp(1.1rem, 3vw, 1.8rem); background: var(--flaeche); border: 1.5px solid var(--linie);
+  border-left: 4px solid var(--k3); border-radius: var(--radius-gross);
+}
+.download img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 18px rgb(0 0 0 / .18); }
+.download h2 { margin-top: .2rem; }
+.download p { color: var(--leise); }
+.download .klein { font-size: .85rem; margin-top: .8rem; }
+@media (max-width: 640px) {
+  .download { grid-template-columns: 1fr; }
+  .download img { max-width: 11rem; }
+}
+
 /* Textseiten (Impressum, Datenschutz) */
 .textseite { max-width: 46rem; margin: 0 auto; padding: 1rem clamp(1rem, 3vw, 2.5rem) 3rem; }
 .textseite h1 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.4rem); }

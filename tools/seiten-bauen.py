@@ -685,10 +685,23 @@ BUECHER = f'''<main>
     <p class="marke">Bücher</p>
     <h1>Malbücher und Skizzenbücher</h1>
     <p class="einleitung">Von Robert Maximilian Maahs und Christopher Müller: Malbücher und Skizzenbücher für Kinder ab 4 Jahren und Mandala-Malbücher mit Affirmationen für Erwachsene. Alle als Taschenbuch bei Amazon.</p>
-    <div class="knoepfe"><a class="haupt" href="#kinder">Für Kinder</a><a class="zweit" href="#erwachsene">Für Erwachsene</a></div>
+    <div class="knoepfe"><a class="haupt" href="#kinder">Für Kinder</a><a class="zweit" href="#erwachsene">Für Erwachsene</a><a class="zweit" href="#gratis">6 Rätsel gratis</a></div>
   </div>
   {COLLAGE}
 </section>
+
+<section class="abschnitt" id="gratis"><div class="huelle">
+  <div class="download">
+    <img src="img/gratis-raetselprobe.webp" width="302" height="391" alt="Titelseite der Gratis-Rätselprobe mit Fips, dem Fuchs, und Capri, der Hündin" loading="lazy">
+    <div>
+      <p class="marke">Gratis zum Ausdrucken</p>
+      <h2>6 Rätsel gratis: 3 Logikbilder und 3 Sudokus</h2>
+      <p>Eine Probe aus unseren neuen Rätselbüchern, mit Lösungen. Einfach herunterladen und ausdrucken oder am Tablet lösen. Ohne Anmeldung und ohne E-Mail-Adresse.</p>
+      <div class="knoepfe"><a class="haupt" href="downloads/BuntwerkStudio-Gratis-Raetselprobe.pdf" download>PDF herunterladen <span class="pfeil" aria-hidden="true">↓</span></a></div>
+      <p class="klein">PDF, 10 Seiten, 160 KB. Für den privaten Gebrauch.</p>
+    </div>
+  </div>
+</div></section>
 
 <section class="abschnitt" id="kinder"><div class="huelle">
   <div class="kopf-abschnitt"><p class="marke">Für Kinder</p><h2>Ausmalen, zeichnen, Wörter lernen</h2>
@@ -1126,10 +1139,23 @@ BUECHER_EN = f'''<main>
     <p class="marke">Books</p>
     <h1>Colouring books and sketchbooks</h1>
     <p class="einleitung">By {AUTOREN_EN}: colouring books and sketchbooks for children aged 4 and up and mandala colouring books with affirmations for adults. All are paperbacks in German, sold on Amazon.de.</p>
-    <div class="knoepfe"><a class="haupt" href="#children">For children</a><a class="zweit" href="#adults">For adults</a></div>
+    <div class="knoepfe"><a class="haupt" href="#children">For children</a><a class="zweit" href="#adults">For adults</a><a class="zweit" href="#free">6 free puzzles</a></div>
   </div>
   {COLLAGE.replace('src="img/', 'src="../img/')}
 </section>
+
+<section class="abschnitt" id="free"><div class="huelle">
+  <div class="download">
+    <img src="../img/gratis-raetselprobe.webp" width="302" height="391" alt="Cover of the free puzzle sample with Fips the fox and Capri the dog" loading="lazy">
+    <div>
+      <p class="marke">Free to print</p>
+      <h2>6 free puzzles: 3 picture logic puzzles and 3 sudokus</h2>
+      <p>A sample from our new puzzle books, with solutions. Download it and print it or solve it on a tablet. No sign-up and no e-mail address needed. The instructions are in German.</p>
+      <div class="knoepfe"><a class="haupt" href="../downloads/BuntwerkStudio-Gratis-Raetselprobe.pdf" download>Download PDF <span class="pfeil" aria-hidden="true">↓</span></a></div>
+      <p class="klein">PDF, 10 pages, 160 KB, in German. For private use.</p>
+    </div>
+  </div>
+</div></section>
 
 <section class="abschnitt" id="children"><div class="huelle">
   <div class="kopf-abschnitt"><p class="marke">For children</p><h2>Colour, draw, learn words</h2>
