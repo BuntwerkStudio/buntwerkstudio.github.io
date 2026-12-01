@@ -692,7 +692,7 @@ BUECHER = f'''<main>
 
 <section class="abschnitt" id="gratis"><div class="huelle">
   <div class="download">
-    <img src="img/gratis-raetselprobe.webp" width="302" height="391" alt="Titelseite der Gratis-Rätselprobe mit Fips, dem Fuchs, und Capri, der Hündin" loading="lazy">
+    <img src="img/gratis-raetselprobe.webp" width="302" height="391" alt="Titelseite der Gratis-Rätselprobe mit Pfiff, dem Fuchs, und Capri, der Hündin" loading="lazy">
     <div>
       <p class="marke">Gratis zum Ausdrucken</p>
       <h2>6 Rätsel gratis: 3 Logikbilder und 3 Sudokus</h2>
@@ -1146,7 +1146,7 @@ BUECHER_EN = f'''<main>
 
 <section class="abschnitt" id="free"><div class="huelle">
   <div class="download">
-    <img src="../img/gratis-raetselprobe.webp" width="302" height="391" alt="Cover of the free puzzle sample with Fips the fox and Capri the dog" loading="lazy">
+    <img src="../img/gratis-raetselprobe.webp" width="302" height="391" alt="Cover of the free puzzle sample with Pfiff the fox and Capri the dog" loading="lazy">
     <div>
       <p class="marke">Free to print</p>
       <h2>6 free puzzles: 3 picture logic puzzles and 3 sudokus</h2>
