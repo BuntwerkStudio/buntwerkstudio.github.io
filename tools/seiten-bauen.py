@@ -305,7 +305,7 @@ START = f'''<main>
   <div>
     <p class="marke">3D-Druck aus dem Münsterland</p>
     <h1>Erinnerungen, die man anfassen kann</h1>
-    <p class="einleitung">Wir drucken deine Stimme als Schallwelle und deine Wanderung als Relief mit echtem Gelände. Du gestaltest im Browser, wir drucken in Ostbevern und Ascheberg.</p>
+    <p class="einleitung">Wir drucken deine Stimme als Schallwelle und deine Wanderung als Relief mit echtem Gelände. Du gestaltest im Browser, wir drucken in Ostbevern.</p>
     <div class="knoepfe">
       <a class="haupt" href="schallwelle-anhaenger.html">Schallwelle als Anhänger <span class="pfeil" aria-hidden="true">→</span></a>
       <a class="zweit" href="wanderroute-3d-relief.html">Wanderroute als Relief</a>
@@ -877,7 +877,7 @@ START_EN = f'''<main>
   <div>
     <p class="marke">3D printing from Germany</p>
     <h1>Memories you can hold in your hand</h1>
-    <p class="einleitung">We print your voice as a sound wave and your hike as a relief with real terrain. You design it in your browser, we print it in Ostbevern and Ascheberg in the {MUENSTERLAND} region.</p>
+    <p class="einleitung">We print your voice as a sound wave and your hike as a relief with real terrain. You design it in your browser, we print it in Ostbevern in the {MUENSTERLAND} region.</p>
     <div class="knoepfe">
       <a class="haupt" href="sound-wave-keychain.html">Sound wave keychain <span class="pfeil" aria-hidden="true">→</span></a>
       <a class="zweit" href="hiking-route-3d-relief.html">Hiking route as a relief</a>
