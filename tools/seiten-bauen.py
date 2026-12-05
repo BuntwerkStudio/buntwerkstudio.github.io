@@ -369,7 +369,7 @@ START = f'''<main>
 <section class="abschnitt"><div class="huelle karten">
   <div>
     <p class="marke">Bücher</p><h2>Malbücher für Klein und Groß</h2>
-    <p class="leise">Robert und Christopher haben Mal- und Skizzenbücher für Kinder ab 4 Jahren und Mandala-Malbücher mit Affirmationen gestaltet. Alle als Taschenbuch bei Amazon.</p>
+    <p class="leise">Robert und Christopher haben Mal- und Skizzenbücher für Kinder ab 4 Jahren, Rätselbücher in Großdruck und Mandala-Malbücher mit Affirmationen gestaltet. Alle als Taschenbuch bei Amazon.</p>
     <div class="knoepfe"><a class="zweit" href="buecher.html">Zu den Büchern <span class="pfeil" aria-hidden="true">→</span></a></div>
   </div>
   @@COLLAGE@@
@@ -561,8 +561,13 @@ seite('wanderroute-3d-relief.html', 'Wanderroute als 3D-Relief – GPX in 3D dru
 
 # ---------------------------------------------------------------- Bücher
 
-# Stand KDP-Bücherregal 18.10.2026, alle als Taschenbuch live
+# Stand KDP-Bücherregal 03.12.2026 (10 Titel), alle als Taschenbuch live
 BUCHLISTE = [
+    # Weihnachtsbücher, live seit November 2026 (Entscheidung Robert 03.12.2026: auf die Bücherseite)
+    dict(asin='B0HRVF32K4', en_unter='30 large Christmas pictures to colour in for children aged 3 and up', en_text='Christmas tree, snowman, reindeer and more: 30 large pictures with thick lines, printed on one side only.', datei='weihnachts-malbuch', titel='Mein Weihnachts-Malbuch',
+         unter='30 große Motive zum Ausmalen für Kinder ab 3 Jahren',
+         text='Tannenbaum, Schneemann, Rentier und mehr: 30 große Bilder mit dicken Linien, einseitig bedruckt.',
+         gruppe='Kinder', farbe='#4f6e45', motiv='stern', jahr='2026-11-16'),
     dict(asin='B0G2HKSN16', en_unter='An advent calendar to colour in for children, with 24 pictures and numbers', en_text='24 pictures to colour in, one for each day until Christmas. With big numbers so children can find the days themselves.', datei='adventsmalbuch', titel='Adventsmalbuch',
          unter='Ein Adventskalender zum Ausmalen für Kinder mit 24 Bildern und Zahlen',
          text='24 Bilder zum Ausmalen, eins für jeden Tag bis Weihnachten. Mit großen Zahlen, damit Kinder die Tage selbst finden.',
@@ -579,6 +584,19 @@ BUCHLISTE = [
          unter='Blanko-Zeichenbuch für Kinder ab 4 Jahren',
          text='Leere Seiten zum Zeichnen, begleitet von einer kleinen Fee am Seitenrand.',
          gruppe='Kinder', farbe='#8a5aa8', motiv='fee', jahr='2025-06-22'),
+    # Reihe „Buntwerk Rätselwerk“ (Band 3), live seit 02.12.2026 (KDP-Bücherregal geprüft 03.12.2026)
+    dict(asin='B0HTKP171P', en_unter='Large-print puzzle book for seniors with word search, sudoku, syllable puzzles and quizzes', en_text='A puzzle journey through Germany in large print: word searches, sudokus, syllable puzzles and quizzes about towns and regions. With solutions.', datei='raetselreise', titel='Rätselreise durch Deutschland',
+         unter='Großdruck-Rätselbuch für Seniorinnen und Senioren mit Wortsuche, Sudoku, Silbenrätsel und Quiz',
+         text='Eine Rätselreise durch Deutschland in großer Schrift: Wortsuche, Sudoku, Silbenrätsel und Quiz zu Städten und Regionen. Mit Lösungen.',
+         gruppe='Erwachsene', farbe='#3a6ea5', motiv='stern', jahr='2026-12-02'),
+    dict(asin='B0HRRY2NNH', en_unter='100 large-print puzzles for seniors, easy and medium, with solutions', en_text='Extra large numbers, one puzzle per page, with solutions. A Christmas present for grandma and grandpa.', datei='weihnachts-sudoku', titel='Weihnachts-Sudoku in Großdruck',
+         unter='100 Rätsel für Senioren, leicht und mittel, mit Lösungen',
+         text='Extra große Zahlen, ein Rätsel pro Seite, mit Lösungen. Ein Geschenk für Oma und Opa.',
+         gruppe='Erwachsene', farbe='#b8312f', motiv='stern', jahr='2026-11-15'),
+    dict(asin='B0HSL9V95D', en_unter='Christmas mandalas to colour in for adults: 40 winter mandalas to relax', en_text='40 winter and Christmas mandalas, 10 of them night mandalas. Printed on one side, for quiet evenings.', datei='lichtblicke-mandala', titel='Lichtblicke für dunkle Tage',
+         unter='Weihnachts-Mandalas zum Ausmalen für Erwachsene, 40 winterliche Mandalas zum Entspannen',
+         text='40 Winter- und Weihnachtsmandalas, davon 10 Nachtmandalas. Einseitig bedruckt, für ruhige Abende.',
+         gruppe='Erwachsene', farbe='#2a3566', motiv='mandala', jahr='2026-11-22'),
     dict(asin='B0FRXY1SQY', en_unter='Mandalas and affirmations to colour in', en_text='Mandalas to colour in, each with an affirmation. For quiet moments and to switch off.', datei='heilung-selbstliebe', titel='Heilung & Selbstliebe',
          unter='Mandalas für ein höheres Selbst – Mandalas und Affirmationen zum Ausmalen',
          text='Mandalas zum Ausmalen, jeweils mit einer Affirmation. Für ruhige Minuten und zum Abschalten.',
@@ -684,7 +702,7 @@ BUECHER = f'''<main>
   <div>
     <p class="marke">Bücher</p>
     <h1>Malbücher und Skizzenbücher</h1>
-    <p class="einleitung">Von Robert Maximilian Maahs und Christopher Müller: Malbücher und Skizzenbücher für Kinder ab 4 Jahren und Mandala-Malbücher mit Affirmationen für Erwachsene. Alle als Taschenbuch bei Amazon.</p>
+    <p class="einleitung">Von Robert Maximilian Maahs und Christopher Müller: Malbücher und Skizzenbücher für Kinder ab 4 Jahren, Rätselbücher in Großdruck und Mandala-Malbücher mit Affirmationen für Erwachsene. Alle als Taschenbuch bei Amazon.</p>
     <div class="knoepfe"><a class="haupt" href="#kinder">Für Kinder</a><a class="zweit" href="#erwachsene">Für Erwachsene</a><a class="zweit" href="#gratis">6 Rätsel gratis</a></div>
   </div>
   {COLLAGE}
@@ -710,15 +728,15 @@ BUECHER = f'''<main>
 </div></section>
 
 <section class="abschnitt" id="erwachsene"><div class="huelle">
-  <div class="kopf-abschnitt"><p class="marke">Für Erwachsene</p><h2>Mandalas mit Affirmationen</h2>
-    <p>Ausmalen zum Entspannen. Jedes Mandala hat einen Satz, der dich durch den Tag begleitet.</p></div>
+  <div class="kopf-abschnitt"><p class="marke">Für Erwachsene</p><h2>Rätsel und Mandalas</h2>
+    <p>Rätseln in großer Schrift oder ausmalen zum Entspannen. Jedes Mandala hat einen Satz, der dich durch den Tag begleitet.</p></div>
   <div class="buecher">{''.join(buchkarte(b) for b in gross)}</div>
   <p class="partner-hinweis">* Partnerlink: Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Für dich ändert sich der Preis nicht. Den aktuellen Preis siehst du bei Amazon.</p>
 </div></section>
 </main>'''
 
 seite('buecher.html', 'Malbücher für Kinder und Mandala-Malbücher | BuntwerkStudio',
-      'Malbücher und Skizzenbücher für Kinder ab 4 Jahren (Adventsmalbuch, Tiermalbuch in 10 Sprachen, Dino- und Feen-Skizzenbuch) und Mandala-Malbücher mit Affirmationen. Als Taschenbuch bei Amazon.',
+      'Malbücher und Skizzenbücher für Kinder ab 4 Jahren (Adventsmalbuch, Tiermalbuch in 10 Sprachen, Dino- und Feen-Skizzenbuch), Rätselbücher in Großdruck und Mandala-Malbücher mit Affirmationen. Als Taschenbuch bei Amazon.',
       BUECHER, ld=[kruemel(('index.html', 'Start'), ('buecher.html', 'Bücher')),
                    {"@context": "https://schema.org", "@type": "ItemList", "name": "Bücher von BuntwerkStudio",
                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": buch_ld(b)} for i, b in enumerate(BUCHLISTE)]}])
@@ -944,7 +962,7 @@ START_EN = f'''<main>
 <section class="abschnitt"><div class="huelle karten">
   <div>
     <p class="marke">Books</p><h2>Colouring books for young and old</h2>
-    <p class="leise">{AUTOREN_EN} have made colouring books and sketchbooks for children aged 4 and up and mandala colouring books with affirmations. All are paperbacks in German, sold on Amazon.de.</p>
+    <p class="leise">{AUTOREN_EN} have made colouring books and sketchbooks for children aged 4 and up, large-print puzzle books and mandala colouring books with affirmations. All are paperbacks in German, sold on Amazon.de.</p>
     <div class="knoepfe"><a class="zweit" href="books.html">See the books <span class="pfeil" aria-hidden="true">→</span></a></div>
   </div>
   {COLLAGE_EN}
@@ -1138,7 +1156,7 @@ BUECHER_EN = f'''<main>
   <div>
     <p class="marke">Books</p>
     <h1>Colouring books and sketchbooks</h1>
-    <p class="einleitung">By {AUTOREN_EN}: colouring books and sketchbooks for children aged 4 and up and mandala colouring books with affirmations for adults. All are paperbacks in German, sold on Amazon.de.</p>
+    <p class="einleitung">By {AUTOREN_EN}: colouring books and sketchbooks for children aged 4 and up, large-print puzzle books and mandala colouring books with affirmations for adults. All are paperbacks in German, sold on Amazon.de.</p>
     <div class="knoepfe"><a class="haupt" href="#children">For children</a><a class="zweit" href="#adults">For adults</a><a class="zweit" href="#free">6 free puzzles</a></div>
   </div>
   {COLLAGE.replace('src="img/', 'src="../img/')}
@@ -1164,15 +1182,15 @@ BUECHER_EN = f'''<main>
 </div></section>
 
 <section class="abschnitt" id="adults"><div class="huelle">
-  <div class="kopf-abschnitt"><p class="marke">For adults</p><h2>Mandalas with affirmations</h2>
-    <p>Colouring to relax. Each mandala has a sentence to take with you through the day.</p></div>
+  <div class="kopf-abschnitt"><p class="marke">For adults</p><h2>Puzzles and mandalas</h2>
+    <p>Puzzles in large print or colouring to relax. Each mandala has a sentence to take with you through the day.</p></div>
   <div class="buecher">{''.join(buchkarte(b, True) for b in gross)}</div>
   <p class="partner-hinweis">* Affiliate link: as an Amazon Associate we earn from qualifying purchases. The price stays the same for you. You see the current price on Amazon.de.</p>
 </div></section>
 </main>'''
 
 seite('en/books.html', 'Colouring books for children and mandala colouring books | BuntwerkStudio',
-      'Colouring books and sketchbooks for children aged 4 and up and mandala colouring books with affirmations, in German. Paperbacks on Amazon.de.',
+      'Colouring books and sketchbooks for children aged 4 and up, large-print puzzle books and mandala colouring books with affirmations, in German. Paperbacks on Amazon.de.',
       BUECHER_EN, ld=[kruemel(('en/index.html', 'Home'), ('en/books.html', 'Books')),
                       {"@context": "https://schema.org", "@type": "ItemList", "name": "Books by BuntwerkStudio",
                        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": buch_ld(b)} for i, b in enumerate(BUCHLISTE)]}])
