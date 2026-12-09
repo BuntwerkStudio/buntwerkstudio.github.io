@@ -1,0 +1,26 @@
+{
+  "_hinweis": "Eine Liste für alle Generatoren (P1-04). Seite /create/, Menü und später die App lesen hieraus. Kategorien nur aus DESIGN.md 5a. status: live oder bald. Bilder sind SVG-Namen aus tools/seiten-bauen.py (BILDER).",
+  "kategorien": [
+    {"id": "geschenke", "de": "Geschenke", "en": "Gifts"},
+    {"id": "karten-orte", "de": "Karten & Orte", "en": "Maps & places"},
+    {"id": "licht", "de": "Licht", "en": "Light"},
+    {"id": "wohnen-garten", "de": "Wohnen & Garten", "en": "Home & garden"},
+    {"id": "werkstatt", "de": "Werkstatt", "en": "Workshop"},
+    {"id": "spielen-lernen", "de": "Spielen & Lernen", "en": "Play & learn"},
+    {"id": "schmuck", "de": "Schmuck", "en": "Jewellery"}
+  ],
+  "generatoren": [
+    {"id": "klangform", "name": "Klangform", "status": "live", "kategorien": ["geschenke", "schmuck"], "bild": "klang",
+     "de": {"titel": "Schallwelle als Anhänger", "satz": "Deine Stimme, ein Lachen oder ein Herzschlag als Schlüsselanhänger, Schmuck oder Aufsteller.", "link": "schallwelle-anhaenger.html"},
+     "en": {"titel": "Sound wave as a keychain", "satz": "Your voice, a laugh or a heartbeat as a keychain, jewellery or stand.", "link": "en/sound-wave-keychain.html"}},
+    {"id": "wegform", "name": "Wegform", "status": "live", "kategorien": ["karten-orte", "geschenke"], "bild": "weg",
+     "de": {"titel": "Wanderroute als 3D-Relief", "satz": "Deine GPX-Route mit echtem Gelände, Bergen und Tälern als Relief zum Hinstellen.", "link": "wanderroute-3d-relief.html"},
+     "en": {"titel": "Hiking route as a 3D relief", "satz": "Your GPX route with real terrain, mountains and valleys as a relief to display.", "link": "en/hiking-route-3d-relief.html"}},
+    {"id": "kofferform", "name": "Kofferform", "status": "bald", "kategorien": ["geschenke"], "bild": "koffer",
+     "de": {"titel": "Kofferanhänger", "satz": "Ein Anhänger für deinen Koffer, mit deinem Namen gestaltet."},
+     "en": {"titel": "Luggage tag", "satz": "A tag for your suitcase, designed with your name."}},
+    {"id": "lithophane", "name": "Lithophane", "status": "bald", "kategorien": ["licht", "geschenke"], "bild": "licht",
+     "de": {"titel": "Foto als Lichtbild", "satz": "Dein Foto als Lichtbild aus dem 3D-Drucker, flach, gebogen, als Lampe oder Puzzle."},
+     "en": {"titel": "Photo as a lithophane", "satz": "Your photo as a lithophane from the 3D printer: flat, curved, as a lamp or a puzzle."}}
+  ]
+}

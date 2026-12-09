@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Erzeugt die statischen Seiten für buntwerkstudio.de (GitHub Pages, früher buntwerkstudio.github.io) (einmalig, Ergebnis wird committet)."""
-import json, math, os, posixpath, random, tempfile
+import json, math, os, posixpath, random, re, tempfile
 
 ZIEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASIS = 'https://buntwerkstudio.de/'
 KLANGFORM = 'https://klangform.netlify.app/'
 WEGFORM = 'https://tracks-and-trails.netlify.app/'
-STAND = '03.11.2026'
-GEAENDERT = '2026-11-03'   # lastmod in sitemap.xml
+STAND = '09.12.2026'
+GEAENDERT = '2026-12-09'   # lastmod in sitemap.xml
 # Wie SHOP.druckVerfuegbar in Klangform (js/config.js). False = gedruckte Teile ausverkauft, nur STL-Datei bestellbar.
 DRUCK_VERFUEGBAR = False
 HINWEIS_AUSVERKAUFT = '' if DRUCK_VERFUEGBAR else '<div class="kasten"><p><strong>Gerade ausverkauft:</strong> Fertig gedruckte Teile können wir im Moment nicht liefern. Die Druckdatei (STL) zum Selbstdrucken bekommst du weiter für 2 € per E-Mail.</p></div>'
@@ -112,17 +112,19 @@ BUCH_BILD = svg(buch(110, 70, 130, 190, '#b8312f', -6) + buch(260, 80, 130, 190,
 
 # Hauptmenü. Ein Eintrag mit Liste statt Datei ist ein Oberpunkt mit Untermenü
 # (Aufgabe 2026-11-27_website_menue-gestalten, 28.11.2026: „Gestalten“ / „Create“ mit Klangform und Wegform).
+# P1-04 (09.12.2026): „Alle Generatoren“ (create/) als erster Eintrag; Kategorien kommen dazu, sobald es mehr als 4 gibt.
 MENUE = [('index.html', 'Start'),
-         ([('schallwelle-anhaenger.html', 'Klangform'), ('wanderroute-3d-relief.html', 'Wegform')], 'Gestalten'),
+         ([('create/index.html', 'Alle Generatoren'), ('schallwelle-anhaenger.html', 'Klangform'), ('wanderroute-3d-relief.html', 'Wegform')], 'Gestalten'),
          ('buecher.html', 'Bücher'), ('empfehlungen.html', 'Empfehlungen')]
 MENUE_EN = [('en/index.html', 'Home'),
-            ([('en/sound-wave-keychain.html', 'Klangform'), ('en/hiking-route-3d-relief.html', 'Wegform')], 'Create'),
+            ([('en/create/index.html', 'All generators'), ('en/sound-wave-keychain.html', 'Klangform'), ('en/hiking-route-3d-relief.html', 'Wegform')], 'Create'),
             ('en/books.html', 'Books'), ('en/recommendations.html', 'Recommendations')]
 
 # Englische Seiten (Aufgabe B7 = Klangform B13 = Wegform B19, entschieden 24.10.2026): nur die Website, eigene Adressen unter /en/.
 # Rechtstexte gibt es nur auf Deutsch; der Schalter führt dort zur englischen Startseite.
 EN = {'index.html': 'en/index.html', 'schallwelle-anhaenger.html': 'en/sound-wave-keychain.html',
-      'wanderroute-3d-relief.html': 'en/hiking-route-3d-relief.html', 'buecher.html': 'en/books.html', 'empfehlungen.html': 'en/recommendations.html'}
+      'wanderroute-3d-relief.html': 'en/hiking-route-3d-relief.html', 'buecher.html': 'en/books.html', 'empfehlungen.html': 'en/recommendations.html',
+      'create/index.html': 'en/create/index.html'}
 DE = {v: k for k, v in EN.items()}
 
 
@@ -218,9 +220,19 @@ FUSS_EN = f'''<footer class="fuss"><div class="huelle">
 </div></footer>'''
 
 
-def seite(datei, titel, beschreibung, inhalt, ld=None, index=True, og_typ='website'):
+def fuss(datei):
+    """Fußzeile; ihre relativen Links sind für die oberste Ebene (de) bzw. en/ geschrieben, tiefere Seiten wie create/ bekommen ../ davor."""
     en = englisch(datei)
-    pre = '../' if en else ''
+    tiefer = datei.count('/') - (1 if en else 0)
+    f = FUSS_EN if en else FUSS
+    if tiefer <= 0:
+        return f
+    return re.sub(r'href="(?![a-z]+:|/|#)([^"]*)"', lambda m: f'href="{posixpath.normpath("../" * tiefer + m.group(1)).replace("..", "..", 1)}{"/" if m.group(1).endswith("/") else ""}"', f)
+
+
+def seite(datei, titel, beschreibung, inhalt, ld=None, index=True, og_typ='website', skripte=()):
+    en = englisch(datei)
+    pre = '../' * datei.count('/')
     url = adresse(datei)
     robots = 'index, follow, max-image-preview:large' if index else 'noindex, follow'
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in (ld or []))
@@ -259,11 +271,11 @@ def seite(datei, titel, beschreibung, inhalt, ld=None, index=True, og_typ='websi
 <body>
 {kopf(datei)}
 {inhalt}
-{FUSS_EN if en else FUSS}
+{fuss(datei)}
 <script src="{pre}js/partner.js" defer></script>
 <script src="{pre}js/sprache.js" defer></script>
 <script src="{pre}js/menue.js" defer></script>
-</body>
+{''.join(f'<script src="{pre}js/{s}" defer></script>{chr(10)}' for s in skripte)}</body>
 </html>
 '''
     os.makedirs(os.path.dirname(os.path.join(ZIEL, datei)), exist_ok=True)
@@ -273,7 +285,7 @@ def seite(datei, titel, beschreibung, inhalt, ld=None, index=True, og_typ='websi
 
 def kruemel(*teile):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASIS + ('' if d == 'index.html' else d)} for i, (d, n) in enumerate(teile)]}
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": adresse(d)} for i, (d, n) in enumerate(teile)]}
 
 
 def fragen_ld(paare):
@@ -851,7 +863,7 @@ DATENSCHUTZ = f'''<main class="textseite">
   <p>BuntwerkStudio<br>Inhaber: Robert Maximilian Maahs<br>Zum Fuchsbau 7<br>48346 Ostbevern<br>Deutschland<br>E-Mail: <a href="mailto:buntwerkstudio@gmail.com">buntwerkstudio@gmail.com</a></p>
 
   <h2>2. Kurz gesagt</h2>
-  <p>Diese Seite setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Inhalte von anderen Servern. Schrift, Bilder und Programmcode liegen alle auf dieser Seite. Daten an andere gehen erst, wenn du auf einen Link zu einer anderen Seite klickst.</p>
+  <p>Diese Seite setzt keine Cookies (nur deine Einstellungen im Browser, Abschnitt 6), nutzt keine Analyse- oder Werbedienste und lädt keine Inhalte von anderen Servern. Schrift, Bilder und Programmcode liegen alle auf dieser Seite. Daten an andere gehen erst, wenn du auf einen Link zu einer anderen Seite klickst.</p>
 
   <h2>3. Hosting bei GitHub Pages</h2>
   <p>Die Seite liegt bei GitHub Pages, einem Dienst von GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Wenn du die Seite aufrufst, verarbeitet GitHub technisch notwendige Daten: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die vorher besuchte Seite (Referrer) und Angaben zu deinem Browser. GitHub speichert diese Daten zur Sicherheit des Dienstes und löscht sie nach eigenen Angaben nach kurzer Zeit.</p>
@@ -865,13 +877,19 @@ DATENSCHUTZ = f'''<main class="textseite">
   <h2>5. Links zu Klangform und Wegform</h2>
   <p>Klangform und Wegform sind unsere eigenen Seiten bei Netlify. Klickst du auf einen Link dorthin, gelten die Datenschutzerklärungen von <a href="{KLANGFORM}datenschutz.html" rel="noopener">Klangform</a> und <a href="{WEGFORM}datenschutz.html" rel="noopener">Wegform</a>.</p>
 
-  <h2>6. E-Mail</h2>
+  <h2 id="browser">6. Einstellungen in deinem Browser</h2>
+  <p>Wählst du die Sprache (DE/EN) oder hell/dunkel, merkt sich dein Browser das im lokalen Speicher (localStorage) unter „buntwerk-sprache“ und „buntwerk-thema“. In unseren Generatoren kommt „buntwerk-drucker“ für den gewählten 3D-Drucker dazu. Diese Werte bleiben auf deinem Gerät, werden nicht an uns oder andere übertragen und enthalten nichts über dich. Du kannst sie jederzeit in den Einstellungen deines Browsers löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG (vom Nutzer gewünschte Funktion).</p>
+
+  <h2 id="generatoren">7. Generatoren mit Fotos</h2>
+  <p>In Generatoren, in die du ein Foto lädst (zum Beispiel den Lithophane-Generator), wird das Bild nur in deinem Browser verarbeitet. Es wird nicht hochgeladen, nicht an uns oder andere geschickt und nicht gespeichert. Schließt du die Seite, ist es weg.</p>
+
+  <h2>8. E-Mail</h2>
   <p>Schreibst du uns eine E-Mail, verarbeiten wir deine E-Mail-Adresse, deinen Namen und deine Nachricht, um dir zu antworten (Art. 6 Abs. 1 lit. b DSGVO bei Fragen zu einer Bestellung, sonst lit. f). Unser Postfach liegt bei Google (Gmail, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Nachrichten werden deshalb auf Servern von Google gespeichert, auch in den USA möglich. Google ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Wir löschen Nachrichten, wenn sie erledigt sind, es sei denn, wir müssen sie aus Handels- oder Steuerrecht aufbewahren.</p>
 
-  <h2>7. Keine automatisierten Entscheidungen</h2>
+  <h2>9. Keine automatisierten Entscheidungen</h2>
   <p>Wir treffen keine Entscheidungen über dich, die nur automatisch erfolgen (Art. 22 DSGVO).</p>
 
-  <h2>8. Deine Rechte</h2>
+  <h2>10. Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Schreib dafür an <a href="mailto:buntwerkstudio@gmail.com">buntwerkstudio@gmail.com</a>.</p>
   <p><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit wir Daten auf Grundlage unseres berechtigten Interesses verarbeiten, kannst du dieser Verarbeitung aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen.</p>
   <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
@@ -1260,12 +1278,76 @@ seite('en/recommendations.html', 'Accessories for sound wave keychains and 3D re
       'Chains, key rings, ribbons, picture ledges and filament: accessories that go with the 3D prints from Klangform and Wegform.',
       EMPF_EN, ld=[kruemel(('en/index.html', 'Home'), ('en/recommendations.html', 'Recommendations'))])
 
+# ---------------------------------------------------------------- Generatoren (P1-04, 09.12.2026)
+# Eine Datenliste daten/generatoren.json; Kategorien aus DESIGN.md 5a. Filter oben nur für Kategorien mit mindestens
+# einem fertigen Generator (5a Punkt 3), „bald“ steht in einem eigenen Abschnitt ohne Knopf.
+LICHT_BILD = svg('<rect x="120" y="70" width="260" height="190" rx="10" fill="#c9a23f" opacity=".35"/>'
+                 '<rect x="120" y="70" width="260" height="190" rx="10" fill="none" stroke="#c9a23f" stroke-width="10"/>'
+                 '<circle cx="300" cy="130" r="32" fill="#f5e7b8"/><path d="M130 250l80-90 60 60 40-40 60 70z" fill="#8a6d1f" opacity=".8"/>'
+                 '<rect x="105" y="262" width="290" height="40" rx="8" fill="#273134" opacity=".75"/>',
+                 titel='Lichtbild aus dem 3D-Drucker, von hinten beleuchtet')
+KOFFER_BILD = svg('<rect x="140" y="120" width="220" height="170" rx="22" fill="#3a6ea5"/><rect x="215" y="85" width="70" height="45" rx="14" fill="none" stroke="#273134" stroke-width="12"/>'
+                  '<rect x="170" y="175" width="120" height="70" rx="12" fill="#ecebe6" transform="rotate(-8 230 210)"/>',
+                  titel='Koffer mit gestaltetem Anhänger')
+BILDER = {'klang': KLANG_BILD, 'weg': WEG_BILD, 'licht': LICHT_BILD, 'koffer': KOFFER_BILD}
+with open(os.path.join(ZIEL, 'daten', 'generatoren.json'), encoding='utf-8') as f:
+    GEN = json.load(f)
+
+
+def generatoren_seite(en):
+    s = 'en' if en else 'de'
+    datei = 'en/create/index.html' if en else 'create/index.html'
+    kat = {k['id']: k[s] for k in GEN['kategorien']}
+    live = [g for g in GEN['generatoren'] if g['status'] == 'live']
+    bald = [g for g in GEN['generatoren'] if g['status'] != 'live']
+    sichtbar = [k for k in kat if any(k in g['kategorien'] for g in live)]
+
+    def karte(g):
+        t = g[s]
+        pillen = ''.join(f'<li>{kat[k]}</li>' for k in g['kategorien'] if k in sichtbar or g['status'] != 'live')
+        knopf = (f'<div class="knoepfe"><a class="haupt" href="{rel(datei, t["link"])}">{"Open" if en else "Öffnen"} {g["name"]} '
+                 f'<span class="pfeil" aria-hidden="true">→</span></a></div>') if g['status'] == 'live' else \
+                f'<p class="bald-hinweis">{"Coming soon" if en else "Bald dabei"}</p>'
+        return (f'<article class="karte karte-oben" data-kategorien="{" ".join(g["kategorien"])}"><div class="bett">{BILDER[g["bild"]]}</div>'
+                f'<div class="karte-text"><p class="marke">{g["name"]}</p><h3>{t["titel"]}</h3><p>{t["satz"]}</p>'
+                f'<ul class="pillen" aria-label="{"Categories" if en else "Kategorien"}">{pillen}</ul>{knopf}</div></article>')
+
+    filter_html = (f'<div class="filter" role="group" aria-label="{"Filter by category" if en else "Nach Kategorie filtern"}" hidden>'
+                   f'<button type="button" aria-pressed="true" data-kategorie="">{"All" if en else "Alle"}</button>'
+                   + ''.join(f'<button type="button" aria-pressed="false" data-kategorie="{k}">{kat[k]}</button>' for k in sichtbar) + '</div>')
+    if en:
+        kopf_text = ('<p class="marke">Create</p><h1>All generators</h1><p class="einleitung">Design something personal in your browser '
+                     'and we print it, or you get the print file. Your photos, recordings and routes stay on your device while you design.</p>')
+        bald_titel = 'Coming soon'
+    else:
+        kopf_text = ('<p class="marke">Gestalten</p><h1>Alle Generatoren</h1><p class="einleitung">Gestalte im Browser etwas Persönliches. '
+                     'Wir drucken es, oder du bekommst die Druckdatei. Deine Fotos, Aufnahmen und Routen bleiben beim Gestalten auf deinem Gerät.</p>')
+        bald_titel = 'Bald dabei'
+    inhalt = (f'<main>\n<section class="huelle held held-schmal"><div>{kopf_text}</div></section>\n'
+              f'<section class="abschnitt"><div class="huelle">{filter_html}<div class="karten drei" id="generatoren">'
+              + ''.join(karte(g) for g in live) + '</div></div></section>\n'
+              + (f'<section class="abschnitt"><div class="huelle"><h2>{bald_titel}</h2><div class="karten drei">'
+                 + ''.join(karte(g) for g in bald) + '</div></div></section>\n' if bald else '') + '</main>')
+    ld = [kruemel(('Home' if en else 'Start', 'en/index.html' if en else 'index.html'), ('All generators' if en else 'Alle Generatoren', datei))]
+    if en:
+        seite(datei, 'All generators: design and 3D print | BuntwerkStudio',
+              'All BuntwerkStudio generators in one place: sound wave keychain, hiking route as a 3D relief and more, sorted by category.',
+              inhalt, ld=ld, skripte=('generatoren.js',))
+    else:
+        seite(datei, 'Alle Generatoren: gestalten und 3D-drucken | BuntwerkStudio',
+              'Alle Generatoren von BuntwerkStudio an einem Ort: Schallwelle als Anhänger, Wanderroute als 3D-Relief und mehr, nach Kategorien sortiert.',
+              inhalt, ld=ld, skripte=('generatoren.js',))
+
+
+generatoren_seite(False)
+generatoren_seite(True)
+
 # ---------------------------------------------------------------- robots, sitemap
 
 with open(os.path.join(ZIEL, 'robots.txt'), 'w') as f:
     f.write(f'User-agent: *\nAllow: /\n\nSitemap: {BASIS}sitemap.xml\n')
 
-sm = [('index.html', '1.0'), ('schallwelle-anhaenger.html', '0.9'), ('wanderroute-3d-relief.html', '0.9'),
+sm = [('index.html', '1.0'), ('create/index.html', '0.9'), ('schallwelle-anhaenger.html', '0.9'), ('wanderroute-3d-relief.html', '0.9'),
       ('buecher.html', '0.7'), ('empfehlungen.html', '0.5'), ('impressum.html', '0.2'), ('datenschutz.html', '0.2')]
 sm += [(EN[d], prio) for d, prio in sm if d in EN]
 with open(os.path.join(ZIEL, 'sitemap.xml'), 'w') as f:
