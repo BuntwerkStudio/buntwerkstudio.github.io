@@ -612,7 +612,11 @@ BUCHLISTE = [
          unter='Blanko-Zeichenbuch für Kinder ab 4 Jahren',
          text='Leere Seiten zum Zeichnen, begleitet von einer kleinen Fee am Seitenrand.',
          gruppe='Kinder', farbe='#8a5aa8', motiv='fee', jahr='2025-06-22'),
-    # Reihe „Buntwerk Rätselwerk“ (Band 3), live seit 02.12.2026 (KDP-Bücherregal geprüft 03.12.2026)
+    # Reihe „Buntwerk Rätselwerk“ (Band 2 und 3), live seit 02.12.2026 (KDP-Bücherregal geprüft 03.12.2026)
+    dict(asin='B0HV5FKWBB', en_unter='60 nonograms with large squares', en_text='Numbers become pictures: colour in square by square what the numbers at the edge reveal. 60 puzzles in three levels, with instructions for beginners and solutions.', datei='logikbilder', titel='Logikbilder',
+         unter='60 Nonogramme mit großen Feldern',
+         text='Aus Zahlen werden Bilder: Du malst Feld für Feld aus, was die Zahlen am Rand verraten. 60 Rätsel in drei Stufen, mit Anleitung für Einsteiger und Lösungen.',
+         gruppe='Erwachsene', farbe='#3a6ea5', motiv='stern', jahr='2026-12-07'),  # live, KDP-Bücherregal geprüft 12.12.2026
     dict(asin='B0HTKP171P', en_unter='Large-print puzzle book for seniors with word search, sudoku, syllable puzzles and quizzes', en_text='A puzzle journey through Germany in large print: word searches, sudokus, syllable puzzles and quizzes about towns and regions. With solutions.', datei='raetselreise', titel='Rätselreise durch Deutschland',
          unter='Großdruck-Rätselbuch für Seniorinnen und Senioren mit Wortsuche, Sudoku, Silbenrätsel und Quiz',
          text='Eine Rätselreise durch Deutschland in großer Schrift: Wortsuche, Sudoku, Silbenrätsel und Quiz zu Städten und Regionen. Mit Lösungen.',
