@@ -242,6 +242,7 @@ details p { color: var(--leise); margin: .7rem 0 .9rem; }
 /* Aktions-Kasten (befristete Aktion von Amazon, seit 15.12.2026) */
 .kasten.aktion { border-left: 4px solid var(--k2); margin-bottom: 1.4rem; }
 .kasten.aktion[hidden] { display: none; }
+.unterkopf { margin-top: 2.2rem; }
 .aktion-code { font-weight: 700; letter-spacing: .06em; padding: .1rem .45rem; border: 1.5px dashed var(--k2); border-radius: var(--radius-klein); background: var(--grund); user-select: all; }
 
 /* Download-Kasten (Gratis-Rätselprobe, seit 01.12.2026) */

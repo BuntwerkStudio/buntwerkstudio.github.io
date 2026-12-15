@@ -788,6 +788,18 @@ GESCHENKE_EN = [
     ('Power bank by Anker', 'For hikers: charges a phone or watch on the way. Goes with a Wegform relief of their favourite tour.', 'Anker Powerbank'),
     ('Gift box for jewellery', 'A small box to give a Klangform pendant as a present.', 'Geschenkbox Schmuck klein Kette'),
 ]
+# Premium, nur Geräte, die Robert oder Christopher selbst nutzen (Angabe Robert, 15.12.2026).
+# Weitere (Rucksack, Kopfhörer, Lautsprecher) erst, wenn das genaue Modell genannt ist.
+SELBST_GENUTZT = [
+    ('3D-Drucker Creality K1 Max', 'Mit diesem Drucker drucken wir unsere Stücke.', 'Creality K1 Max'),
+    ('3D-Drucker Snapmaker U1', 'Unser zweiter Drucker in der Werkstatt.', 'Snapmaker U1'),
+    ('GPS-Uhr Garmin Epix Pro', 'Unsere Uhr beim Wandern. Ihre Aufzeichnung als GPX- oder FIT-Datei wird bei Wegform zum Relief.', 'Garmin Epix Pro'),
+]
+SELBST_GENUTZT_EN = [
+    ('3D printer Creality K1 Max', 'We print our pieces with this printer.', 'Creality K1 Max'),
+    ('3D printer Snapmaker U1', 'Our second printer in the workshop.', 'Snapmaker U1'),
+    ('GPS watch Garmin Epix Pro', 'Our watch for hiking. Its recording as a GPX or FIT file becomes a relief with Wegform.', 'Garmin Epix Pro'),
+]
 
 # Aktionscode aus PartnerNet (Mail vom 14.12.2026). Erst auf True setzen, wenn auf amazon.de geprüft ist,
 # dass der Code live ist (die Mail verbietet das Teilen vorher). Nach dem Ende erscheint der Kasten nicht mehr:
@@ -821,11 +833,15 @@ def aktion_html(en=False):
 
 
 def geschenke_html(en=False):
-    eintraege = GESCHENKE_EN if en else GESCHENKE
     knopf = 'View on Amazon.de' if en else 'Bei Amazon ansehen'
-    karten = ''.join(f'<article class="karte karte-oben rot"><div class="karte-text"><h3>{n}</h3><p>{b}</p>'
-                     f'<div class="knoepfe">{partnerlink(amazon_ziel(s), knopf)}</div></div></article>'
-                     for n, b, s in eintraege)
+
+    def karten_html(eintraege, farbe):
+        return ''.join(f'<article class="karte karte-oben {farbe}"><div class="karte-text"><h3>{n}</h3><p>{b}</p>'
+                       f'<div class="knoepfe">{partnerlink(amazon_ziel(s), knopf)}</div></div></article>'
+                       for n, b, s in eintraege)
+    karten = karten_html(GESCHENKE_EN if en else GESCHENKE, 'rot')
+    selbst = ('<h3 class="unterkopf">Premium: what we use ourselves</h3>' if en else '<h3 class="unterkopf">Premium: Das nutzen wir selbst</h3>')
+    selbst += f'<div class="karten drei">{karten_html(SELBST_GENUTZT_EN if en else SELBST_GENUTZT, "blau")}</div>'
     if en:
         kopf = ('<h2>Gift ideas</h2><p>For music fans and hikers: these go well with a Klangform or Wegform piece.</p>'
                 '<p class="partner-hinweis"><strong>Affiliate links (ad):</strong> As an Amazon Associate we earn from qualifying purchases. '
@@ -835,7 +851,7 @@ def geschenke_html(en=False):
                 '<p class="partner-hinweis"><strong>Partnerlinks (Anzeige):</strong> Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. '
                 'Für dich ändert sich der Preis nicht. Den aktuellen Preis siehst du bei Amazon.</p>')
     return (f'<section class="abschnitt" id="{"gifts" if en else "geschenke"}"><div class="huelle"><div class="kopf-abschnitt">{kopf}</div>'
-            f'{aktion_html(en)}<div class="karten drei">{karten}</div></div></section>')
+            f'{aktion_html(en)}<div class="karten drei">{karten}</div>{selbst}</div></section>')
 
 
 GRUPPEN = [
