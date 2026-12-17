@@ -778,7 +778,7 @@ seite('buecher.html', 'Malbücher für Kinder und Mandala-Malbücher | BuntwerkS
                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": buch_ld(b)} for i, b in enumerate(BUCHLISTE)]}])
 # ---------------------------------------------------------------- Empfehlungen
 
-# Geschenkideen und befristete Amazon-Aktion (Aufgabe 2026-12-15_website_geschenkideen-anker-aktion).
+# Geschenkideen (Aufgabe 2026-12-15_website_geschenkideen-anker-aktion; die befristete Amazon-Aktion entfiel, Robert 17.12.2026).
 # Keine Bilder, keine Preise (Regel 5d). Produktnamen nur zur Bezeichnung, keine Aussagen über Eigenschaften.
 GESCHENKE = [
     ('Kabellose Ohrhörer: Soundcore Liberty 5 Pro', 'Für Musikfans, zusammen mit einem Klangform-Anhänger aus ihrem Lieblingslied.', 'Soundcore Liberty 5 Pro'),
@@ -805,37 +805,6 @@ SELBST_GENUTZT_EN = [
     ('GPS watch Garmin Epix Pro', 'Our watch for hiking. Its recording as a GPX or FIT file becomes a relief with Wegform.', 'Garmin Epix Pro'),
 ]
 
-# Aktionscode aus PartnerNet (Mail vom 14.12.2026). Erst auf True setzen, wenn auf amazon.de geprüft ist,
-# dass der Code live ist (die Mail verbietet das Teilen vorher). Nach dem Ende erscheint der Kasten nicht mehr:
-# beim Bauen nicht, und im Browser blendet js/aktion.js ihn zur Endzeit aus.
-AKTION_FREIGEGEBEN = False
-AKTION = {'code': 'ANKER10', 'ende': '2026-12-20T23:59:59+01:00', 'ende_datum': (2026, 12, 20)}
-
-
-def aktion_laeuft():
-    import datetime
-    return AKTION_FREIGEGEBEN and datetime.date.today() <= datetime.date(*AKTION['ende_datum'])
-
-
-def aktion_html(en=False):
-    if not aktion_laeuft():
-        return ''
-    c = AKTION['code']
-    if en:
-        text = (f'<p><strong>Ad · Promotion by Amazon, not by BuntwerkStudio</strong></p>'
-                f'<p>Until 20 December 2026, 11:59 pm (CET), the code <code class="aktion-code">{c}</code> gives you 10 % off '
-                f'selected Anker products on Amazon.de, according to Amazon for example the Soundcore Liberty 5 Pro. '
-                f'Only while stocks last. Amazon shows on the product page or at checkout whether a product is included. '
-                f'The terms of Amazon for this promotion apply. We have no influence on the promotion.</p>')
-    else:
-        text = (f'<p><strong>Anzeige · Aktion von Amazon, nicht von BuntwerkStudio</strong></p>'
-                f'<p>Bis 20. Dezember 2026, 23:59 Uhr (MEZ), bekommst du bei Amazon.de mit dem Code <code class="aktion-code">{c}</code> '
-                f'10 % Rabatt auf ausgewählte Produkte von Anker, laut Amazon zum Beispiel die Soundcore Liberty 5 Pro. '
-                f'Nur solange der Vorrat reicht. Ob ein Produkt dazugehört, zeigt dir Amazon auf der Produktseite oder an der Kasse. '
-                f'Es gelten die Aktionsbedingungen von Amazon. Auf die Aktion haben wir keinen Einfluss.</p>')
-    return f'<div class="kasten aktion" data-aktion-bis="{AKTION["ende"]}" hidden>{text}</div>'
-
-
 def geschenke_html(en=False):
     knopf = 'View on Amazon.de' if en else 'Bei Amazon ansehen'
 
@@ -855,7 +824,7 @@ def geschenke_html(en=False):
                 '<p class="partner-hinweis"><strong>Partnerlinks (Anzeige):</strong> Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. '
                 'Für dich ändert sich der Preis nicht. Den aktuellen Preis siehst du bei Amazon.</p>')
     return (f'<section class="abschnitt" id="{"gifts" if en else "geschenke"}"><div class="huelle"><div class="kopf-abschnitt">{kopf}</div>'
-            f'{aktion_html(en)}<div class="karten drei">{karten}</div>{selbst}</div></section>')
+            f'<div class="karten drei">{karten}</div>{selbst}</div></section>')
 
 
 GRUPPEN = [
@@ -906,8 +875,7 @@ EMPF = f'''<main>
 
 seite('empfehlungen.html', 'Zubehör für Schallwellen-Anhänger und 3D-Relief | BuntwerkStudio',
       'Geschenkideen, Ketten, Schlüsselringe, Bänder, Bilderleisten und Filament: Zubehör, das zu den 3D-Drucken von Klangform und Wegform passt.',
-      EMPF, ld=[kruemel(('index.html', 'Start'), ('empfehlungen.html', 'Empfehlungen'))],
-      skripte=('aktion.js',) if aktion_laeuft() else ())
+      EMPF, ld=[kruemel(('index.html', 'Start'), ('empfehlungen.html', 'Empfehlungen'))])
 
 # ---------------------------------------------------------------- Impressum
 
@@ -1367,8 +1335,7 @@ EMPF_EN = f'''<main>
 
 seite('en/recommendations.html', 'Accessories for sound wave keychains and 3D reliefs | BuntwerkStudio',
       'Chains, key rings, ribbons, picture ledges and filament: accessories that go with the 3D prints from Klangform and Wegform.',
-      EMPF_EN, ld=[kruemel(('en/index.html', 'Home'), ('en/recommendations.html', 'Recommendations'))],
-      skripte=('aktion.js',) if aktion_laeuft() else ())
+      EMPF_EN, ld=[kruemel(('en/index.html', 'Home'), ('en/recommendations.html', 'Recommendations'))])
 
 # ---------------------------------------------------------------- Generatoren (P1-04, 09.12.2026)
 # Eine Datenliste daten/generatoren.json; Kategorien aus DESIGN.md 5a. Filter oben nur für Kategorien mit mindestens
