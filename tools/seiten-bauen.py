@@ -613,6 +613,10 @@ BUCHLISTE = [
          text='Leere Seiten zum Zeichnen, begleitet von einer kleinen Fee am Seitenrand.',
          gruppe='Kinder', farbe='#8a5aa8', motiv='fee', jahr='2025-06-22'),
     # Reihe „Buntwerk Rätselwerk“ (Band 2 und 3), live seit 02.12.2026 (KDP-Bücherregal geprüft 03.12.2026)
+    dict(asin='B0HVV2853P', en_unter='80 puzzles from easy to tricky', en_text='80 sudokus in four levels, from beginner to tricky, with instructions, solving tips and solutions. Every puzzle has exactly one solution and can be solved without guessing.', datei='sudoku', titel='Sudoku',
+         unter='80 Rätsel von leicht bis knifflig',
+         text='80 Sudokus in vier Stufen von Einsteiger bis knifflig, mit Anleitung, Lösungstricks und Lösungen. Jedes Rätsel hat genau eine Lösung und ist ohne Raten lösbar.',
+         gruppe='Erwachsene', farbe='#3a6ea5', motiv='stern', jahr='2026-12-12'),  # Rätselwerk Band 4, live, KDP-Bücherregal geprüft 17.12.2026
     dict(asin='B0HV5FKWBB', en_unter='60 nonograms with large squares', en_text='Numbers become pictures: colour in square by square what the numbers at the edge reveal. 60 puzzles in three levels, with instructions for beginners and solutions.', datei='logikbilder', titel='Logikbilder',
          unter='60 Nonogramme mit großen Feldern',
          text='Aus Zahlen werden Bilder: Du malst Feld für Feld aus, was die Zahlen am Rand verraten. 60 Rätsel in drei Stufen, mit Anleitung für Einsteiger und Lösungen.',
