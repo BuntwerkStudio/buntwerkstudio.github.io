@@ -1377,7 +1377,12 @@ LICHT_BILD = svg('<rect x="120" y="70" width="260" height="190" rx="10" fill="#c
 KOFFER_BILD = svg('<rect x="140" y="120" width="220" height="170" rx="22" fill="#3a6ea5"/><rect x="215" y="85" width="70" height="45" rx="14" fill="none" stroke="#273134" stroke-width="12"/>'
                   '<rect x="170" y="175" width="120" height="70" rx="12" fill="#ecebe6" transform="rotate(-8 230 210)"/>',
                   titel='Koffer mit gestaltetem Anhänger')
-BILDER = {'klang': KLANG_BILD, 'weg': WEG_BILD, 'licht': LICHT_BILD, 'koffer': KOFFER_BILD}
+SCHRIFT_BILD = svg('<rect x="110" y="262" width="290" height="36" rx="10" fill="#ecebe6"/>'
+                   '<path d="M160 135V245M220 135V245M160 190H220" fill="none" stroke="#e4572e" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>'
+                   '<path d="M275 135V245" fill="none" stroke="#3a6ea5" stroke-width="34" stroke-linecap="round"/>'
+                   '<path d="M345 250C285 205 300 140 345 172C390 140 405 205 345 250Z" fill="#c9a23f"/>',
+                   titel='Runde Ballonbuchstaben H, I und ein Herz in einem Sockel')
+BILDER = {'klang': KLANG_BILD, 'weg': WEG_BILD, 'licht': LICHT_BILD, 'koffer': KOFFER_BILD, 'schrift': SCHRIFT_BILD}
 with open(os.path.join(ZIEL, 'daten', 'generatoren.json'), encoding='utf-8') as f:
     GEN = json.load(f)
 
@@ -1393,11 +1398,11 @@ def generatoren_seite(en):
     def karte(g):
         t = g[s]
         pillen = ''.join(f'<li>{kat[k]}</li>' for k in g['kategorien'] if k in sichtbar or g['status'] != 'live')
-        knopf = (f'<div class="knoepfe"><a class="haupt" href="{rel(datei, t["link"])}">{"Open" if en else "Öffnen"} {g["name"]} '
+        knopf = (f'<div class="knoepfe"><a class="haupt" href="{rel(datei, t["link"])}">{"Open" if en else "Öffnen"} {g.get("name_en", g["name"]) if en else g["name"]} '
                  f'<span class="pfeil" aria-hidden="true">→</span></a></div>') if g['status'] == 'live' else \
                 f'<p class="bald-hinweis">{"Coming soon" if en else "Bald dabei"}</p>'
         return (f'<article class="karte karte-oben" data-kategorien="{" ".join(g["kategorien"])}"><div class="bett">{BILDER[g["bild"]]}</div>'
-                f'<div class="karte-text"><p class="marke">{g["name"]}</p><h3>{t["titel"]}</h3><p>{t["satz"]}</p>'
+                f'<div class="karte-text"><p class="marke">{g.get("name_en", g["name"]) if en else g["name"]}</p><h3>{t["titel"]}</h3><p>{t["satz"]}</p>'
                 f'<ul class="pillen" aria-label="{"Categories" if en else "Kategorien"}">{pillen}</ul>{knopf}</div></article>')
 
     filter_html = (f'<div class="filter" role="group" aria-label="{"Filter by category" if en else "Nach Kategorie filtern"}" hidden>'

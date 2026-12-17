@@ -21,6 +21,9 @@
      "en": {"titel": "Luggage tag", "satz": "A tag for your suitcase, designed with your name."}},
     {"id": "lithophane", "name": "Lithophane", "status": "bald", "kategorien": ["licht", "geschenke"], "bild": "licht",
      "de": {"titel": "Foto als Lichtbild", "satz": "Dein Foto als Lichtbild aus dem 3D-Drucker, flach, gebogen, als Lampe oder Puzzle."},
-     "en": {"titel": "Photo as a lithophane", "satz": "Your photo as a lithophane from the 3D printer: flat, curved, as a lamp or a puzzle."}}
+     "en": {"titel": "Photo as a lithophane", "satz": "Your photo as a lithophane from the 3D printer: flat, curved, as a lamp or a puzzle."}},
+    {"id": "schriftzug", "name": "Schriftzug-Generator", "name_en": "Lettering Generator", "status": "bald", "kategorien": ["geschenke", "wohnen-garten"], "bild": "schrift",
+     "de": {"titel": "Schriftzug in Ballonbuchstaben", "satz": "Dein Wort oder Name in runden Ballonbuchstaben, als ganzer Schriftzug oder einzeln im Sockel."},
+     "en": {"titel": "Balloon letter lettering", "satz": "Your word or name in round balloon letters, as one piece or as single letters in a base."}}
   ]
 }
