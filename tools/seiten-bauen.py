@@ -1353,7 +1353,66 @@ SCHRIFT_BILD = svg('<rect x="110" y="262" width="290" height="36" rx="10" fill="
                    '<path d="M275 135V245" fill="none" stroke="#3a6ea5" stroke-width="34" stroke-linecap="round"/>'
                    '<path d="M345 250C285 205 300 140 345 172C390 140 405 205 345 250Z" fill="#c9a23f"/>',
                    titel='Runde Ballonbuchstaben H, I und ein Herz in einem Sockel')
-BILDER = {'klang': KLANG_BILD, 'weg': WEG_BILD, 'licht': LICHT_BILD, 'koffer': KOFFER_BILD, 'schrift': SCHRIFT_BILD}
+VASE_BILD = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/>'
+                '<path d="M215 90h70c0 40 50 70 50 125s-30 70-30 70h-110s-30-15-30-70 50-85 50-125z" fill="#3a6ea5"/>'
+                '<path d="M235 120c-10 50-25 100-10 160M265 120c10 50 25 100 10 160" fill="none" stroke="#ecebe6" stroke-width="8" opacity=".6"/>',
+                titel='Gedrehte Vase mit Rippen')
+TOPF_BILD = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/>'
+                '<path d="M175 160h150l-20 122h-110z" fill="#b8312f"/><rect x="165" y="150" width="170" height="26" rx="8" fill="#8f2624"/>'
+                '<path d="M250 150c0-40-30-60-55-62 5 30 25 52 55 62zM250 150c0-50 30-75 60-78-5 35-28 66-60 78z" fill="#4f6e45"/>',
+                titel='Blumentopf mit Pflanze')
+PUZZLE_BILD = svg('<rect x="115" y="80" width="130" height="105" rx="6" fill="#3a6ea5"/><circle cx="245" cy="132" r="18" fill="#3a6ea5"/>'
+                  '<rect x="263" y="80" width="125" height="105" rx="6" fill="#c9a23f"/><circle cx="263" cy="132" r="18" fill="#c9a23f" opacity="0"/>'
+                  '<rect x="115" y="203" width="130" height="95" rx="6" fill="#4f6e45"/><circle cx="180" cy="203" r="18" fill="#4f6e45"/>'
+                  '<rect x="263" y="203" width="125" height="95" rx="6" fill="#b8312f" transform="rotate(8 325 250)"/>',
+                  titel='Vier Puzzleteile, eines liegt schräg daneben')
+LAMPE_BILD = svg('<path d="M195 95h110l55 125h-220z" fill="#c9a23f" opacity=".85"/>'
+                 '<path d="M215 110l-20 100M250 110v100M285 110l20 100" stroke="#8a6d1f" stroke-width="6" opacity=".5"/>'
+                 '<rect x="244" y="220" width="12" height="62" fill="#273134"/><rect x="200" y="282" width="100" height="18" rx="8" fill="#273134"/>'
+                 '<ellipse cx="250" cy="225" rx="60" ry="10" fill="#f5e7b8"/>',
+                 titel='Tischlampe mit gemustertem Schirm')
+TEILE_BILD = svg('<path d="M150 230h56l14 24-14 24h-56l-14-24z" fill="#3a6ea5"/><rect x="164" y="110" width="28" height="122" fill="#3a6ea5"/>'
+                 '<path d="M164 125h28M164 140h28M164 155h28M164 170h28M164 185h28M164 200h28M164 215h28" stroke="#273134" stroke-width="4" opacity=".45"/>'
+                 '<path d="M250 222h44l11 19-11 19h-44l-11-19z" fill="#3a6ea5"/><circle cx="272" cy="241" r="9" fill="#ecebe6"/>'
+                 '<circle cx="345" cy="250" r="28" fill="#8a8780"/><circle cx="345" cy="250" r="11" fill="#ecebe6"/>'
+                 '<path d="M300 150a28 28 0 1 1 40 0" fill="none" stroke="#4f6e45" stroke-width="10"/><rect x="290" y="150" width="60" height="10" rx="3" fill="#4f6e45"/>',
+                 titel='Schraube, Mutter, Unterlegscheibe und Kabelclip')
+BILDER = {'teile': TEILE_BILD, 'klang': KLANG_BILD, 'weg': WEG_BILD, 'licht': LICHT_BILD, 'koffer': KOFFER_BILD, 'schrift': SCHRIFT_BILD,
+          'vase': VASE_BILD, 'topf': TOPF_BILD, 'puzzle': PUZZLE_BILD, 'lampe': LAMPE_BILD}
+SVGS = {}
+SVGS['windlicht'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="180" y="120" width="140" height="162" rx="24" fill="#c9a23f"/><circle cx="215" cy="160" r="10" fill="#f5e7b8"/><circle cx="215" cy="200" r="10" fill="#f5e7b8"/><circle cx="215" cy="240" r="10" fill="#f5e7b8"/><circle cx="250" cy="160" r="10" fill="#f5e7b8"/><circle cx="250" cy="200" r="10" fill="#f5e7b8"/><circle cx="250" cy="240" r="10" fill="#f5e7b8"/><circle cx="285" cy="160" r="10" fill="#f5e7b8"/><circle cx="285" cy="200" r="10" fill="#f5e7b8"/><circle cx="285" cy="240" r="10" fill="#f5e7b8"/>',
+    titel='Windlicht mit Lochmuster')
+SVGS['brett'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="115" y="120" width="270" height="80" rx="10" fill="#3a6ea5"/><path d="M155 200v45q0 20 20 20" fill="none" stroke="#273134" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 200v45q0 20 20 20" fill="none" stroke="#273134" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M325 200v45q0 20 20 20" fill="none" stroke="#273134" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>',
+    titel='Brett mit drei Haken')
+SVGS['halter'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="200" y="90" width="100" height="170" rx="16" fill="#273134"/><rect x="212" y="104" width="76" height="130" rx="6" fill="#ecebe6"/><rect x="165" y="245" width="170" height="37" rx="10" fill="#3a6ea5"/>',
+    titel='Handy in einem Ständer')
+SVGS['dose'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="160" y="170" width="180" height="112" rx="10" fill="#b8312f"/><rect x="150" y="135" width="200" height="45" rx="10" fill="#8f2624"/><rect x="215" y="205" width="70" height="35" rx="10" fill="#ecebe6"/>',
+    titel='Dose mit Deckel')
+SVGS['schublade'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="110" y="110" width="280" height="172" rx="10" fill="#c9a23f"/><rect x="125" y="125" width="120" height="142" rx="6" fill="#ecebe6"/><rect x="260" y="125" width="115" height="64" rx="6" fill="#ecebe6"/><rect x="260" y="204" width="115" height="63" rx="6" fill="#ecebe6"/>',
+    titel='Schublade mit Fächern')
+SVGS['gehaeuse'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="140" y="150" width="220" height="132" rx="14" fill="#3a6ea5"/><rect x="140" y="95" width="220" height="40" rx="10" fill="#273134"/><circle cx="180" cy="215" r="12" fill="#f5e7b8"/><rect x="260" y="195" width="70" height="34" rx="6" fill="#273134"/>',
+    titel='Gehäuse mit Deckel')
+SVGS['schild'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="120" y="120" width="260" height="120" rx="20" fill="#3a6ea5"/><circle cx="145" cy="145" r="9" fill="#ecebe6"/><path d="M190 175h140M210 210h100" fill="none" stroke="#ecebe6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+    titel='Schild mit Schrift')
+SVGS['torte'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="150" y="215" width="200" height="67" rx="10" fill="#c9a23f"/><path d="M215 215v-60M285 215v-60" fill="none" stroke="#273134" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 165C190 130 205 70 250 105C295 70 310 130 250 165Z" fill="#b8312f"/>',
+    titel='Kuchen mit Herz als Aufsatz')
+SVGS['ausstech'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><path d="M250 80l30 65 70 8-52 48 15 70-63-36-63 36 15-70-52-48 70-8z" fill="none" stroke="#3a6ea5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+    titel='Ausstechform als Stern')
+SVGS['stempel'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><circle cx="250" cy="100" r="40" fill="#b8312f"/><rect x="235" y="125" width="30" height="80" rx="10" fill="#b8312f"/><rect x="175" y="200" width="150" height="50" rx="10" fill="#273134"/><path d="M190 270h120" fill="none" stroke="#3a6ea5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>',
+    titel='Stempel mit Abdruck')
+SVGS['wuerfel'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="150" y="150" width="130" height="130" rx="22" fill="#3a6ea5"/><circle cx="185" cy="185" r="11" fill="#ecebe6"/><circle cx="215" cy="215" r="11" fill="#ecebe6"/><circle cx="245" cy="245" r="11" fill="#ecebe6"/><circle cx="335" cy="190" r="28" fill="#c9a23f"/><path d="M300 282l35-72 35 72z" fill="#c9a23f"/>',
+    titel='Würfel und Spielfigur')
+SVGS['leine'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="120" y="100" width="260" height="55" rx="10" fill="#c9a23f"/><path d="M152 165l8-30 18 16h4l18-16 8 30q0 38-28 38t-28-38z" fill="#273134"/><path d="M292 165l8-30 18 16h4l18-16 8 30q0 38-28 38t-28-38z" fill="#273134"/><path d="M180 203v35q0 18 22 14M320 203v35q0 18 22 14" fill="none" stroke="#273134" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+    titel='Hakenleiste mit Hundeköpfen')
+SVGS['tier'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><circle cx="250" cy="85" r="16" fill="#c9a23f"/><path d="M185 130l10-25 40 30h30l40-30 10 25v60q0 70-65 75q-65-5-65-75z" fill="#c9a23f"/><circle cx="228" cy="180" r="8" fill="#273134"/><circle cx="272" cy="180" r="8" fill="#273134"/><circle cx="250" cy="215" r="11" fill="#273134"/>',
+    titel='Anhänger mit Tierkopf')
+SVGS['marke'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><circle cx="250" cy="110" r="22" fill="none"/><path d="M250 85a22 22 0 1 0 0.1 0" fill="none" stroke="#273134" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="195" r="78" fill="#3a6ea5"/><path d="M215 185h70M225 215h50" fill="none" stroke="#ecebe6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>',
+    titel='Runde Hundemarke')
+SVGS['napf'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="150" y="185" width="200" height="97" rx="10" fill="#c9a23f"/><path d="M175 150h150l-20 45h-110z" fill="#273134"/><path d="M215 235h70" fill="none" stroke="#273134" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>',
+    titel='Ständer mit Napf')
+SVGS['beutel'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="175" y="135" width="150" height="100" rx="40" fill="#3a6ea5"/><path d="M215 135q35-70 70 0" fill="none" stroke="#273134" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 225h40l15 55-35-10-35 10z" fill="#4f6e45"/>',
+    titel='Spender für Beutel')
+BILDER.update(SVGS)
 with open(os.path.join(ZIEL, 'daten', 'generatoren.json'), encoding='utf-8') as f:
     GEN = json.load(f)
 
@@ -1368,12 +1427,14 @@ def generatoren_seite(en):
 
     def karte(g):
         t = g[s]
+        name = (g.get('name_en') if en else None) or g.get('name', '')
+        marke = f'<p class="marke">{name}</p>' if name else ''
         pillen = ''.join(f'<li>{kat[k]}</li>' for k in g['kategorien'] if k in sichtbar or g['status'] != 'live')
-        knopf = (f'<div class="knoepfe"><a class="haupt" href="{rel(datei, t["link"])}">{"Open" if en else "Öffnen"} {g.get("name_en", g["name"]) if en else g["name"]} '
+        knopf = (f'<div class="knoepfe"><a class="haupt" href="{rel(datei, t["link"])}">{"Open" if en else "Öffnen"} {name} '
                  f'<span class="pfeil" aria-hidden="true">→</span></a></div>') if g['status'] == 'live' else \
                 f'<p class="bald-hinweis">{"Coming soon" if en else "Bald dabei"}</p>'
         return (f'<article class="karte karte-oben" data-kategorien="{" ".join(g["kategorien"])}"><div class="bett">{BILDER[g["bild"]]}</div>'
-                f'<div class="karte-text"><p class="marke">{g.get("name_en", g["name"]) if en else g["name"]}</p><h3>{t["titel"]}</h3><p>{t["satz"]}</p>'
+                f'<div class="karte-text">{marke}<h3>{t["titel"]}</h3><p>{t["satz"]}</p>'
                 f'<ul class="pillen" aria-label="{"Categories" if en else "Kategorien"}">{pillen}</ul>{knopf}</div></article>')
 
     filter_html = (f'<div class="filter" role="group" aria-label="{"Filter by category" if en else "Nach Kategorie filtern"}" hidden>'
