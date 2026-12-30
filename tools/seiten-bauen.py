@@ -921,7 +921,7 @@ DATENSCHUTZ = f'''<main class="textseite">
   <p>BuntwerkStudio<br>Inhaber: Robert Maximilian Maahs<br>Zum Fuchsbau 7<br>48346 Ostbevern<br>Deutschland<br>E-Mail: <a href="mailto:buntwerkstudio@gmail.com">buntwerkstudio@gmail.com</a></p>
 
   <h2>2. Kurz gesagt</h2>
-  <p>Diese Seite setzt keine Cookies (nur deine Einstellungen im Browser, Abschnitt 6), nutzt keine Analyse- oder Werbedienste und lädt keine Inhalte von anderen Servern. Schrift, Bilder und Programmcode liegen alle auf dieser Seite. Daten an andere gehen erst, wenn du auf einen Link zu einer anderen Seite klickst.</p>
+  <p>Diese Seite setzt keine Cookies (nur deine Einstellungen im Browser, Abschnitt 6), nutzt keine Analyse- oder Werbedienste und lädt keine Inhalte von anderen Servern (Ausnahme: die Karte im Stadtkarten-Generator, erst nach deinem Klick, Abschnitt 7). Schrift, Bilder und Programmcode liegen alle auf dieser Seite. Daten an andere gehen erst, wenn du dort die Karte lädst oder auf einen Link zu einer anderen Seite klickst.</p>
 
   <h2>3. Hosting bei GitHub Pages</h2>
   <p>Die Seite liegt bei GitHub Pages, einem Dienst von GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Wenn du die Seite aufrufst, verarbeitet GitHub technisch notwendige Daten: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die vorher besuchte Seite (Referrer) und Angaben zu deinem Browser. GitHub speichert diese Daten zur Sicherheit des Dienstes und löscht sie nach eigenen Angaben nach kurzer Zeit.</p>
@@ -938,8 +938,13 @@ DATENSCHUTZ = f'''<main class="textseite">
   <h2 id="browser">6. Einstellungen in deinem Browser</h2>
   <p>Wählst du die Sprache (DE/EN) oder hell/dunkel, merkt sich dein Browser das im lokalen Speicher (localStorage) unter „buntwerk-sprache“ und „buntwerk-thema“. In unseren Generatoren kommt „buntwerk-drucker“ für den gewählten 3D-Drucker dazu. Diese Werte bleiben auf deinem Gerät, werden nicht an uns oder andere übertragen und enthalten nichts über dich. Du kannst sie jederzeit in den Einstellungen deines Browsers löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG (vom Nutzer gewünschte Funktion).</p>
 
-  <h2 id="generatoren">7. Generatoren mit Fotos</h2>
+  <h2 id="generatoren">7. Generatoren mit Fotos und Karten</h2>
   <p>In Generatoren, in die du ein Foto lädst (zum Beispiel den Lithophane-Generator), wird das Bild nur in deinem Browser verarbeitet. Es wird nicht hochgeladen, nicht an uns oder andere geschickt und nicht gespeichert. Schließt du die Seite, ist es weg.</p>
+
+  <h3 id="stadtkarten">Karte im Stadtkarten-Generator</h3>
+  <p>Erst wenn du im Stadtkarten-Generator auf „Karte laden“ tippst, lädt dein Browser eine Karte (Kartenbild, Schriften, Symbole) und danach die Häuser, Straßen und Gewässer deines Ausschnitts von OpenFreeMap (tiles.openfreemap.org). Anbieter ist Hyperknot Software Kft., Petőfi Sándor utca 48., 2724 Újlengyel, Ungarn. Die Daten werden über das Netz von Cloudflare, Inc. ausgeliefert. Ohne diesen Klick wird nichts von OpenFreeMap geladen.</p>
+  <p>Dabei erhalten OpenFreeMap und Cloudflare technisch notwendige Daten: deine IP-Adresse, Datum und Uhrzeit, Angaben zu deinem Browser und welche Kartenausschnitte geladen werden. Daraus lässt sich ablesen, welche Gegend du ansiehst. Dein Titel und dein fertiges Modell bleiben in deinem Browser. Nach eigener Angabe speichert OpenFreeMap IP-Adressen nur in Fehlerprotokollen (höchstens 7 Tage) und bei Angriffen vorübergehend (höchstens 30 Tage). Cloudflare kann Daten auch in den USA verarbeiten und ist nach dem EU-U.S. Data Privacy Framework zertifiziert.</p>
+  <p>Rechtsgrundlage ist unser berechtigtes Interesse, dir die Karte zu zeigen, die du mit deinem Klick anforderst (Art. 6 Abs. 1 lit. f DSGVO). Kartendaten © OpenStreetMap-Mitwirkende (Open Database License), Kacheln von OpenFreeMap. Mehr dazu: <a href="https://openfreemap.org/privacy/" rel="noopener">openfreemap.org/privacy</a>.</p>
 
   <h2>8. E-Mail</h2>
   <p>Schreibst du uns eine E-Mail, verarbeiten wir deine E-Mail-Adresse, deinen Namen und deine Nachricht, um dir zu antworten (Art. 6 Abs. 1 lit. b DSGVO bei Fragen zu einer Bestellung, sonst lit. f). Unser Postfach liegt bei Google (Gmail, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Nachrichten werden deshalb auf Servern von Google gespeichert, auch in den USA möglich. Google ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Wir löschen Nachrichten, wenn sie erledigt sind, es sei denn, wir müssen sie aus Handels- oder Steuerrecht aufbewahren.</p>
@@ -1394,6 +1399,8 @@ SVGS['gehaeuse'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fil
     titel='Gehäuse mit Deckel')
 SVGS['schild'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="120" y="120" width="260" height="120" rx="20" fill="#3a6ea5"/><circle cx="145" cy="145" r="9" fill="#ecebe6"/><path d="M190 175h140M210 210h100" fill="none" stroke="#ecebe6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
     titel='Schild mit Schrift')
+SVGS['stadtkarte'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="120" y="225" width="270" height="57" rx="8" fill="#3a6ea5"/><path d="M135 225v-60h38v60zM181 225v-105h34v105zM223 225v-45h44v45zM275 225v-130h30v130zM313 225v-75h62v75z" fill="#ecebe6"/><path d="M190 254h130" fill="none" stroke="#ecebe6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>',
+    titel='Skyline einer Stadt')
 SVGS['torte'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="150" y="215" width="200" height="67" rx="10" fill="#c9a23f"/><path d="M215 215v-60M285 215v-60" fill="none" stroke="#273134" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 165C190 130 205 70 250 105C295 70 310 130 250 165Z" fill="#b8312f"/>',
     titel='Kuchen mit Herz als Aufsatz')
 SVGS['ausstech'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><path d="M250 80l30 65 70 8-52 48 15 70-63-36-63 36 15-70-52-48 70-8z" fill="none" stroke="#3a6ea5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
