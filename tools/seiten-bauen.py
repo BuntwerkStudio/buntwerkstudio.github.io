@@ -1401,6 +1401,8 @@ SVGS['schild'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill=
     titel='Schild mit Schrift')
 SVGS['stadtkarte'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="120" y="225" width="270" height="57" rx="8" fill="#3a6ea5"/><path d="M135 225v-60h38v60zM181 225v-105h34v105zM223 225v-45h44v45zM275 225v-130h30v130zM313 225v-75h62v75z" fill="#ecebe6"/><path d="M190 254h130" fill="none" stroke="#ecebe6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>',
     titel='Skyline einer Stadt')
+SVGS['schmuck'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><circle cx="220" cy="205" r="66" fill="none" stroke="#c9a23f" stroke-width="22"/><path d="M220 88l30 32-30 36-30-36z" fill="#3a6ea5"/><circle cx="345" cy="247" r="28" fill="none" stroke="#b8312f" stroke-width="14"/>',
+    titel='Zwei Ringe, einer mit Raute')
 SVGS['torte'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><rect x="150" y="215" width="200" height="67" rx="10" fill="#c9a23f"/><path d="M215 215v-60M285 215v-60" fill="none" stroke="#273134" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 165C190 130 205 70 250 105C295 70 310 130 250 165Z" fill="#b8312f"/>',
     titel='Kuchen mit Herz als Aufsatz')
 SVGS['ausstech'] = svg('<rect x="110" y="282" width="290" height="20" rx="8" fill="#273134" opacity=".75"/><path d="M250 80l30 65 70 8-52 48 15 70-63-36-63 36 15-70-52-48 70-8z" fill="none" stroke="#3a6ea5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
